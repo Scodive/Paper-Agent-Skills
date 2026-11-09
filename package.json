@@ -1,0 +1,43 @@
+{
+  "name": "dsh-paper-agent-skills",
+  "version": "0.2.0",
+  "description": "Evidence-aware paper revision, rebuttal and presentation skills for DeepSeek Harness (dsh), with bundled Python validation tools.",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "cordis.patch.yml",
+    "skills"
+  ],
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "skills",
+    "academic-writing",
+    "paper-revision"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Scodive/Paper-Agent-Skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Scodive/Paper-Agent-Skills/issues"
+  },
+  "homepage": "https://github.com/Scodive/Paper-Agent-Skills#readme",
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-rc.1 <0.3.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

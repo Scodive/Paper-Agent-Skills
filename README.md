@@ -18,6 +18,16 @@ python3 -m venv .paper-agent-venv
 
 Each skill includes its executable tools and readable runtime. A source checkout is not required after installation. Other supported agents can be selected through the skills CLI.
 
+### As a DeepSeek Harness (dsh) plugin
+
+The same three skills also ship as a DSH plugin bundle, which registers them as a bundled skill provider in the model's skill catalog:
+
+```bash
+dsh plugin --profile web add dsh-paper-agent-skills
+```
+
+Either installation path works. The plugin bundle requires DSH 0.2.1 or newer and needs no build step.
+
 ## Usage
 
 Open an agent session in your working directory and provide:
