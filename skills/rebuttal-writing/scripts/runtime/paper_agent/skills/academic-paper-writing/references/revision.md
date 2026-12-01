@@ -28,6 +28,9 @@ Suggestions record severity, issue, recommendation and evidence IDs. Claim
 reviews quote actual original text and distinguish supported, contradicted,
 needs_evidence, not_run, and citation_identity_only. A supported assessment needs
 a completed experiment or source excerpt; check its actual meaning yourself.
+For a flagged claim corrected or withdrawn by a substantive edit, set
+`resolved_by_edit` to that edit's ID. A retained claim with missing evidence
+appears in the check report even when it has no corresponding suggestion.
 
 Edits replace inclusive complete line ranges with an exact original-text match.
 They cannot overlap. Use `editorial`, `evidence_correction`, `remove_unsupported`,
@@ -37,8 +40,9 @@ a derived statistic, first supply an explicit record with its formula and inputs
 Unresolved new citation keys, stale originals, unknown evidence IDs and planned
 results used as numerical evidence are rejected.
 
-Mechanical checks cannot establish semantic entailment, correct dataset/split,
-causality, significance, originality, truth of user-supplied records, or acceptance.
+For simple numeric assertions, the checker compares explicit experiment
+conditions with the matching records and reports conflicting fields. Ambiguous
+comparisons, implicit conditions, causality and significance require source review.
 The host agent must assess these and disclose uncertainty. Repeated values and
 stronger wording can evade lexical checks; read `claim_evidence.json` and the diff.
 

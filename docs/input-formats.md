@@ -91,7 +91,11 @@ The runtime validates that bounded schema without a model/API dependency.
 - `edits`: unique ID, original inclusive lines, exact `original`, `replacement`,
   kind, rationale and evidence IDs. Replacements operate on complete lines.
 - `claim_reviews`: an exact quote in the original range, status, reasoning and
-  evidence IDs. These are agent assessments, not independent source verification.
+  evidence IDs. Optionally set `resolved_by_edit` to the ID of the substantive
+  edit that corrects or withdraws this assertion. The check report lists
+  unresolved claims even if no suggestion mentions them. Older responses can
+  omit this field. A rephrased claim without a documented resolution can still
+  require review.
 
 Evidence IDs are `paper:NNNN`, `exp:<record-id>` and `ref:<citation-key>`.
 Scientific support cannot be established solely by quoting the submitted paper

@@ -17,9 +17,8 @@ def demo(out):
     dest = Path(out) / 'response.json'
     write_json(dest, response)
     result = apply_response(out, dest)
-    checked = check_run(out)
+    check_run(out)
     result['test_type'] = 'replay_of_pre_authored_host_agent_response'
-    result['pending_agent_issues'] = len(checked['agent_review']['pending_suggestions'])
     print(__import__('json').dumps(result, indent=2))
 
 

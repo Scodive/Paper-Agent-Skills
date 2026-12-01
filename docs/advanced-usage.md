@@ -21,7 +21,7 @@ python3 -m unittest discover -s tests -v
 python3 examples/revision/demo.py --out output/demo-01
 ```
 
-安装后可将 `python3 src/main.py` 换成 `paper-agent`；未安装时可直接从仓库运行。
+在激活的 Python 环境里执行 `pip install -e .` 后，也可以用 `paper-agent` 运行这些命令。通过 skills.sh 安装时，请按 [README](../README.md#installation) 使用技能自带的 `scripts/paper_agent.py`。
 PDF 输入需要 PyMuPDF，技能读取需要 PyYAML。采集脚本的额外依赖可通过
 `python3 -m pip install -e '.[collection]'` 或 `requirements.txt` 安装。
 

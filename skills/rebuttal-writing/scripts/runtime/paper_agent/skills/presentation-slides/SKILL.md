@@ -7,20 +7,27 @@ metadata:
 
 # Research presentation storyboard
 
-For a standalone skill installation, use
-`python3 <installed-skill-directory>/scripts/paper_agent.py` instead of
-`python3 src/main.py`. Its readable runtime is bundled in `scripts/runtime/`.
-If dependencies are missing, create a Python 3.10+ virtual environment and install
-`scripts/requirements.txt` from this skill. No model key is needed by the tools.
+Run from the paper's working directory. Set `SKILL_DIR` to the installed skill
+directory. The example uses the default project-local layout. Reuse the shared
+Python 3.10+ environment if its dependencies are already installed.
 
 ```bash
-python3 src/main.py slides --paper paper.pdf --out runs/slides-01
+SKILL_DIR=.agents/skills/presentation-slides
+python3 -m venv .paper-agent-venv
+.paper-agent-venv/bin/python -m pip install -r "$SKILL_DIR/scripts/requirements.txt"
+.paper-agent-venv/bin/python "$SKILL_DIR/scripts/paper_agent.py" --help
 ```
 
-Use `paper-agent` instead of `python3 src/main.py` after installation. The command
-exports complete manuscript text and this skill for the host agent. Write
-`storyboard.md` with slide titles, messages, source locators and speaker notes.
-This workflow produces a storyboard, not a rendered PowerPoint file.
+Export the paper for the host agent.
+
+```bash
+.paper-agent-venv/bin/python "$SKILL_DIR/scripts/paper_agent.py" slides --paper paper.pdf --out runs/slides-01
+```
+
+Read the exported manuscript and write `storyboard.md` with slide titles,
+messages, source locators and speaker notes. From a source checkout, use
+`python3 src/main.py` as the runner. Installing the Python package also
+provides the `paper-agent` command.
 
 - Derive the narrative from the actual problem, insight, method, evidence and
   limitations. Do not infer acceptance or oral status from the task request.

@@ -88,6 +88,7 @@ def validate():
             'revised_mechanical_findings': len(check['revised']['findings']),
             'applied_edits': len(answer['edits']),
             'pending_suggestions_retained': len(check['agent_review']['pending_suggestions']),
+            'pending_claims_retained': len(check['agent_review']['pending_claims']),
             'original_bytes_preserved': (fixture / 'paper.md').read_bytes() == original_bytes,
             'scientific_validation': check['scientific_validation']}
     report['status'] = 'passed' if tests.wasSuccessful() and not accepted else 'failed'

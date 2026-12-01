@@ -1,7 +1,7 @@
 # Validation methodology
 
-The README reports engineering evidence and one live host-agent exercise. These
-measure different things and must not be combined into a paper-quality score.
+The README reports local engineering checks and two live DSH exercises on the
+same synthetic manuscript. One generated a revision and one generated a rebuttal.
 
 ## Reproduce the engineering checks
 
@@ -23,7 +23,7 @@ remove the source checkout from the subprocess import path, invoke each CLI,
 and complete a prepare/apply/check cycle using only one copied bundle. Generated
 bundles must match the canonical files under `src/paper_agent/`.
 
-## Live DSH exercise
+## Live DSH manuscript revision
 
 The recorded exercise used the installed macOS DSH runtime, version 0.2.2-rc.1,
 with the existing `deepseek-account` route and `deepseek-flash` model. The three
@@ -53,7 +53,25 @@ python3 scripts/record_dsh_validation.py \
   --out output/dsh-receipt.json
 ```
 
-This command inspects an existing completed run; it does not launch a model.
+This command inspects an existing completed run. The revision receipt records the
+bundle tested at the time of that exercise.
+
+## Live DSH rebuttal
+
+DSH 0.2.2-rc.1 loaded the project-local `rebuttal-writing` skill, invoked its
+bundled task exporter, then wrote an English response and JSON action list in
+a fresh working directory. The input contained the original manuscript,
+review and results CSV from `examples/revision/`, plus the revised text and
+diff produced by `demo.py`. The revision was a fixed replay. DSH generated
+the rebuttal from those materials using the existing DeepSeek account.
+
+The process exited 0 with a completed final event. We checked the three
+reviewer quotes and shared point IDs, read the referenced original and revised
+lines, and matched the reported values, splits, seed and ablation status to
+the CSV. A fourth, author-initiated citation correction was recorded separately.
+The five input files retained their original hashes. The receipt records input
+and output hashes and the observed skill load and task export.
+[Response](../validation/rebuttal/rebuttal.md) · [Actions](../validation/rebuttal/actions.json) · [Receipt](../validation/rebuttal/receipt.json)
 
 ## Interpretation and limits
 
@@ -64,10 +82,9 @@ mechanical findings, and retained three evidence/source tasks. Removing warnings
 is not proof that every revised claim is true. The agent's semantic judgments and
 coverage declaration still need author review.
 
-This is one case and one live model run. There is no unassisted-model baseline,
-blinded writing assessment, statistical significance test, acceptance study, or
-independent experiment reproduction. Rebuttal and slides have discovery/loading
-coverage and task-export tests, but no live end-to-end behavioral score.
+The two live exercises share one case. They have no unassisted-model baseline,
+blinded writing assessment, acceptance study or independent experiment reproduction.
+Slides have skill-loading and task-export coverage only.
 
 `validation/engineering.json` is a local observation. The CI workflow publishes its
 own machine-readable results as artifacts; a configured workflow is not evidence

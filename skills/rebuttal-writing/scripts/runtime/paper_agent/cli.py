@@ -92,9 +92,7 @@ def main(argv=None):
                                  outline=getattr(args, "outline", None))
         print(json_text(result), end="")
         if args.command == "check" and args.fail_on_findings:
-            check = result.get("revised", result["original"])
-            pending = result.get("agent_review", {}).get("pending_suggestions", [])
-            return 1 if check["findings"] or pending or result["state"] == "prepared_awaiting_agent_review" else 0
+            return 0 if result["state"] == "revision_applied" else 1
         return 0
     except (ValidationError, OSError, UnicodeError) as exc:
         print(f"Error: {exc}", file=sys.stderr)

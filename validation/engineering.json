@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "date_utc": "2026-11-05T11:23:38.721836+00:00",
+  "date_utc": "2026-12-01T12:30:15.508465+00:00",
   "version": "0.2.0",
   "python": "3.14.6",
   "platform": "Darwin",
-  "source_tree_sha256": "84bbedadb84f1713d6d390f6d7dcd898e4ea840bff8deb9b880cdafc70b3cda7",
+  "source_tree_sha256": "61d7ba2d552274a7e8ccf5c5582a38b2995b4e5d613e2bcf3e00e18b9c4bc5bc",
   "unit_tests": {
-    "run": 40,
+    "run": 50,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -34,6 +34,7 @@
     "revised_mechanical_findings": 0,
     "applied_edits": 5,
     "pending_suggestions_retained": 2,
+    "pending_claims_retained": 1,
     "original_bytes_preserved": true,
     "scientific_validation": "not_established"
   },

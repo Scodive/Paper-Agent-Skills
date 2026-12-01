@@ -7,21 +7,26 @@ metadata:
 
 # Evidence-based rebuttal
 
-For a standalone skill installation, use
-`python3 <installed-skill-directory>/scripts/paper_agent.py` instead of
-`python3 src/main.py`. Its readable runtime is bundled in `scripts/runtime/`.
-If dependencies are missing, create a Python 3.10+ virtual environment and install
-`scripts/requirements.txt` from this skill. No model key is needed by the tools.
-
-Export the complete paper and review text for the host agent:
+Run from the paper's working directory. Set `SKILL_DIR` to the installed skill
+directory. The example uses the default project-local layout. Reuse the shared
+Python 3.10+ environment if its dependencies are already installed.
 
 ```bash
-python3 src/main.py rebuttal --paper paper.md --reviews reviews.txt --out runs/rebuttal-01
+SKILL_DIR=.agents/skills/rebuttal-writing
+python3 -m venv .paper-agent-venv
+.paper-agent-venv/bin/python -m pip install -r "$SKILL_DIR/scripts/requirements.txt"
+.paper-agent-venv/bin/python "$SKILL_DIR/scripts/paper_agent.py" --help
 ```
 
-Use `paper-agent` instead of `python3 src/main.py` after installation. Read all
-inputs and write `rebuttal.md` plus `actions.json` in the exported directory.
-The command prepares a task; it does not automatically generate or submit a reply.
+Export the paper and reviews for the host agent.
+
+```bash
+.paper-agent-venv/bin/python "$SKILL_DIR/scripts/paper_agent.py" rebuttal --paper paper.md --reviews reviews.txt --out runs/rebuttal-01
+```
+
+Read all inputs and write `rebuttal.md` and `actions.json` in the exported
+directory. From a source checkout, use `python3 src/main.py` as the runner.
+Installing the Python package also provides the `paper-agent` command.
 
 - Split reviews into individual points. Assess misunderstanding, valid flaw,
   missing evidence, experiment request and presentation issue on their merits.

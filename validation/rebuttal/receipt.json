@@ -1,0 +1,36 @@
+{
+  "date_utc": "2026-12-01",
+  "scope": "One synthetic reviewer, one fresh DSH rebuttal, three reviewer requests.",
+  "dsh_version": "0.2.2-rc.1",
+  "configured_provider": "deepseek-account",
+  "configured_model": "deepseek-flash",
+  "process_exit_code": 0,
+  "terminal_reason": "completed",
+  "skill": "rebuttal-writing",
+  "skill_document_sha256": "9881c10f299067f197032433823fb05314195162452d533791532b5826c6c9c4",
+  "installed_runner_sha256": "b2d6917e8ca5d40130bea66715126c75eac77c421274d725d15197f612606dda",
+  "live_skill_load_verified": true,
+  "live_task_export_verified": true,
+  "input_sha256": {
+    "paper.md": "ccff75777f0cbd3f026e3fab81541f8478648b45e270a5c5651ce9e471ad40e1",
+    "reviews.txt": "8804b07ac1d52380a1220f5aa9cdbdc23bb319f671417e312c5e6617d2d3dc28",
+    "results.csv": "8879bab6f53ac57b01a8656225d5b2c7b91862d92c8951089bad4a2782070c80",
+    "revised.md": "7ba1f3a1d6c2797d7e806255055d4138c874a478a207bad2107e358c609160e9",
+    "changes.diff": "e4bda6ebb3274253489fc813e491ed4a1783cf79f4e44b63c052134a2a725c93"
+  },
+  "revision_input_provenance": "Pre-authored revision replay (examples/revision/demo.py). DSH received the original, revised text, diff, review and experiment CSV. It received no drafted rebuttal.",
+  "input_hashes_preserved": true,
+  "points_reviewed": [
+    "R1.1: 93% validation and 90% baseline; unsupported 98% test corrected.",
+    "R1.2: single-dataset, single-seed scope; generalization and significance unsupported.",
+    "R1.3: robustness ablation not run; manuscript wording corrected."
+  ],
+  "additional_author_corrections": 1,
+  "new_experiments": 0,
+  "output_sha256": {
+    "rebuttal.md": "1bf69e96805d10816ec72832fdcb8f82f065d6b0566a58d24fe06c30000e9265",
+    "actions.json": "82faafb0c6e6ccfe88f63ef902399d59f32b7add5a49e1f4745bf7ff95bbd5d7"
+  },
+  "event_log_sha256": "0472a854aa28178ce7c6779cf7efa8c9a667af64cadb88cd763d147660c2fe3c",
+  "verification": "Checked reviewer quotes and IDs, original/revised line references, experiment records and statuses, and corresponding prose against the supplied fixture. The author-initiated related-work edit is separate from the three reviewer requests."
+}

@@ -1,0 +1,147 @@
+{
+  "task": "rebuttal",
+  "schema_version": "1.0",
+  "reviewer": "Reviewer 1",
+  "manuscript": "paper.md",
+  "revised_manuscript": "revised.md",
+  "diff": "changes.diff",
+  "evidence": "results.csv",
+  "response_file": "reply/rebuttal.md",
+  "line_number_basis": {
+    "original_lines": "paper.md",
+    "revised_lines": "revised.md"
+  },
+  "status_legend": {
+    "verified": "Manuscript change confirmed in changes.diff and against revised.md; this does not mean an experiment was performed.",
+    "completed": "Status recorded in the supplied results.csv for a fixture record; not independently reproduced.",
+    "not_run": "No measurement exists; the experiment or action has not been performed.",
+    "proposed": "Planned but not yet carried out."
+  },
+  "summary": {
+    "reviewer_point_count": 3,
+    "point_ids": ["R1.1", "R1.2", "R1.3"],
+    "additional_correction_ids": ["A1"],
+    "verified_manuscript_edits": ["R1.1", "R1.2", "R1.3", "A1"],
+    "experiments_performed_for_this_response": [],
+    "experiments_not_run": ["robustness"],
+    "supplied_completed_records": ["baseline", "ours"]
+  },
+  "points": [
+    {
+      "id": "R1.1",
+      "reviewer_request": "Clarify the evaluation split, specifically the manuscript's 98% test-split claim versus the supplied 93% validation record.",
+      "reviewer_quote": "the manuscript reports 98% test accuracy, but the supplied record reports 93% on validation. Please clarify the evaluation split",
+      "response_summary": "The 98% figure was a test-split claim with no supporting test record. The supplied record contains only DemoSet validation results: baseline 90% and ours 93%, both seed 7. The revised manuscript reports 93% on the validation split and states that test-split performance has not been evaluated.",
+      "original_lines": [4, 10, 11],
+      "revised_lines": [4, 10, 11],
+      "action_status": "verified",
+      "manuscript_status": "verified",
+      "status_basis": "changes.diff; revised.md; results.csv lines 2-3",
+      "experiment_ids": ["baseline", "ours"],
+      "experiment_status": "completed in the supplied fixture record; not independently reproduced",
+      "experiment_records": [
+        {
+          "id": "baseline",
+          "status_in_supplied_record": "completed",
+          "method": "baseline",
+          "dataset": "DemoSet",
+          "split": "validation",
+          "metric": "accuracy",
+          "value": 90,
+          "unit": "percent",
+          "seed": 7,
+          "reproduced_for_this_response": false
+        },
+        {
+          "id": "ours",
+          "status_in_supplied_record": "completed",
+          "method": "temperature-scaled",
+          "dataset": "DemoSet",
+          "split": "validation",
+          "metric": "accuracy",
+          "value": 93,
+          "unit": "percent",
+          "seed": 7,
+          "reproduced_for_this_response": false
+        }
+      ],
+      "follow_up": [
+        "If a test-split result is produced, add a separate record with split=test and update lines 4 and 11.",
+        "Do not report a test-split number until such a record exists."
+      ]
+    },
+    {
+      "id": "R1.2",
+      "reviewer_request": "Remove unsupported generalization claims.",
+      "reviewer_quote": "remove unsupported generalization claims",
+      "response_summary": "The original Abstract claimed the method 'significantly outperforms all baselines' and the Limitations claimed evaluation on all datasets and proof of generalization. The supplied record covers one dataset, one validation split, one seed and one baseline, with no significance test. The revised text removes the comparative claim and replaces the universal claim with an explicit scope statement.",
+      "original_lines": [4, 15],
+      "revised_lines": [4, 15],
+      "action_status": "verified",
+      "manuscript_status": "verified",
+      "status_basis": "changes.diff; revised.md",
+      "experiment_ids": [],
+      "experiment_status": "not applicable; no experiment added",
+      "follow_up": [
+        "Confirm that no residual 'all datasets', 'prove generalization' or equivalent universal claim remains.",
+        "Any restored comparative or generalization claim requires additional records and, for a claim of significance, an appropriate significance test."
+      ]
+    },
+    {
+      "id": "R1.3",
+      "reviewer_request": "Report the robustness ablation status.",
+      "reviewer_quote": "report the ablation status",
+      "response_summary": "The original manuscript said the robustness ablation 'confirms consistent gains'. The supplied record marks robustness as not_run with no measured value. The revised manuscript reports it as planned but not run; no robustness experiment was performed for this response.",
+      "original_lines": [12],
+      "revised_lines": [4, 12, 15],
+      "action_status": "not_run",
+      "manuscript_status": "verified",
+      "status_basis": "results.csv line 4; changes.diff; revised.md",
+      "experiment_ids": ["robustness"],
+      "experiment_status": "not_run",
+      "experiment_records": [
+        {
+          "id": "robustness",
+          "status_in_supplied_record": "not_run",
+          "method": "temperature-scaled",
+          "dataset": "DemoSet",
+          "split": "robustness",
+          "metric": "accuracy",
+          "value": null,
+          "unit": null,
+          "seed": null,
+          "notes": "Planned; no measurement exists",
+          "reproduced_for_this_response": false
+        }
+      ],
+      "follow_up": [
+        "Either run the robustness ablation and add a measured record before claiming gains, or retain the not-run wording.",
+        "If the ablation is run, update revised lines 4, 12 and 15 with the measured scope and result."
+      ]
+    }
+  ],
+  "additional_corrections": [
+    {
+      "id": "A1",
+      "reviewer_request": null,
+      "note": "Author-initiated correction; not a reviewer request.",
+      "description": "Correct the unsupported universal Related Work claim and its unresolved citation.",
+      "original_lines": [18],
+      "revised_lines": [18],
+      "action_status": "verified",
+      "manuscript_status": "verified",
+      "status_basis": "changes.diff; revised.md",
+      "experiment_ids": [],
+      "follow_up": [
+        "Inspect the cited source text before retaining or strengthening the claim."
+      ]
+    }
+  ],
+  "verification": {
+    "line_references_checked_against": ["paper.md", "revised.md"],
+    "diff_checked": "changes.diff",
+    "results_checked": "results.csv",
+    "diff_reconstructs_both_manuscripts": true,
+    "inputs_modified": false
+  }
+}
